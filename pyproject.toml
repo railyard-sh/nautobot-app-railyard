@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+# setuptools 77 writes the SPDX licence expression (PEP 639) PyPI shows.
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,20 +10,42 @@ description = "Railyard for Nautobot: export a Railyard data-centre design into 
 readme = "README.md"
 # railyard-sync needs Python 3.12; Nautobot supports it from 2.3.
 requires-python = ">=3.12"
-license = { text = "Apache-2.0" }
-authors = [{ name = "Railyard", email = "support@railyard.sh" }]
-keywords = ["nautobot", "nautobot-app", "nautobot-plugin", "dcim", "diffsync", "railyard", "ssot"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Railyard Tech Ltd", email = "support@railyard.sh" }]
+keywords = [
+  "nautobot",
+  "nautobot-app",
+  "nautobot-plugin",
+  "railyard",
+  "dcim",
+  "data-center",
+  "datacenter",
+  "diffsync",
+  "ssot",
+  "network-automation",
+  "infrastructure-as-code",
+]
 classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  # Nautobot 2.3 and 2.4 run on Django 4.2.
   "Framework :: Django",
+  "Framework :: Django :: 4.2",
   "Intended Audience :: System Administrators",
-  "License :: OSI Approved :: Apache Software License",
+  "Intended Audience :: Telecommunications Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Networking",
+  "Topic :: System :: Systems Administration",
 ]
 # Nautobot itself supplies Django, Django REST framework and the DCIM models at runtime.
-# railyard-sync is the shared core (loaders, import flow, DiffSync models and targets); it is installed from its
-# release tag until it is published on PyPI.
+# railyard-sync is the shared core (loaders, import flow, DiffSync models and targets): any 0.2.x release, the API
+# the app is written and tested against (a PyPI version range: PyPI refuses git dependencies).
 dependencies = [
-  "railyard-sync @ git+https://github.com/railyard-sh/railyard-sync@v0.2.1",
+  "railyard-sync>=0.2.1,<0.3",
 ]
 
 [project.optional-dependencies]
@@ -31,9 +54,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/railyard-sh/nautobot-app-railyard"
+Homepage = "https://railyard.sh"
+Documentation = "https://railyard.sh/docs/netbox-nautobot"
 Source = "https://github.com/railyard-sh/nautobot-app-railyard"
-Railyard = "https://railyard.sh"
+Issues = "https://github.com/railyard-sh/nautobot-app-railyard/issues"
 
 [tool.setuptools.packages.find]
 include = ["nautobot_railyard*"]

@@ -19,10 +19,10 @@ Railyard's guide to working with Nautobot, from either side, is
 > **Pre-1.0 software that writes to your Nautobot. Back up your Nautobot database before every export.** Run a
 > **dry run** first and read its job log before applying anything, and try it on a copy of your Nautobot before
 > pointing it at production. The app is provided under the Apache-2.0 licence **without warranty** (see
-> [LICENSE](LICENSE)).
+> [LICENSE](https://github.com/railyard-sh/nautobot-app-railyard/blob/main/LICENSE)).
 
 > Status: **early development (0.1).** Both jobs are covered by a test suite that runs against Nautobot 2.3 and
-> 2.4 (see [Development](#development)).
+> 2.4 (see [Development](https://github.com/railyard-sh/nautobot-app-railyard#development)).
 
 ## How it works
 
@@ -89,13 +89,15 @@ The app needs **Nautobot 2.3 or 2.4** on **Python 3.12** (railyard-sync's minimu
 supported yet: the app declares 2.x as its maximum, so Nautobot will not load it.
 
 ```bash
-pip install "nautobot-app-railyard @ git+https://github.com/railyard-sh/nautobot-app-railyard"   # (until published)
+pip install nautobot-app-railyard
 ```
 
-Neither the app nor railyard-sync is on PyPI yet, so both come from GitHub (pip needs `git`); this also installs
-railyard-sync from its release tag (`v0.2.1`, pinned in `pyproject.toml`). Without `git` on the Nautobot host,
-install `https://github.com/railyard-sh/railyard-sync/archive/refs/tags/v0.2.1.tar.gz` first, then the app from a
-checkout with `pip install --no-deps`. Then enable the app in `nautobot_config.py`:
+This also installs the app's core, [railyard-sync](https://pypi.org/project/railyard-sync/). Add
+`nautobot-app-railyard` to your `local_requirements.txt` (or your Nautobot image's requirements) so upgrades keep
+it. From source: `pip install "nautobot-app-railyard @ git+https://github.com/railyard-sh/nautobot-app-railyard"`
+(pip needs `git`), or `pip install .` in a checkout.
+
+Then enable the app in `nautobot_config.py`:
 
 ```python
 PLUGINS = ["nautobot_railyard"]
@@ -197,9 +199,9 @@ ruff check . && ruff format --check .
 ```
 
 `development/` has a Docker Compose environment (Nautobot, worker, Postgres, Redis) with the app installed; see
-[development/README.md](development/README.md). CI runs the suite against Nautobot 2.3 and 2.4.
-See [CLAUDE.md](CLAUDE.md) for the design.
+[development/README.md](https://github.com/railyard-sh/nautobot-app-railyard/blob/main/development/README.md). CI runs the suite against Nautobot 2.3 and 2.4.
+See [CLAUDE.md](https://github.com/railyard-sh/nautobot-app-railyard/blob/main/CLAUDE.md) for the design.
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](https://github.com/railyard-sh/nautobot-app-railyard/blob/main/LICENSE) and [NOTICE](https://github.com/railyard-sh/nautobot-app-railyard/blob/main/NOTICE).
