@@ -70,5 +70,11 @@ ruff check . && ruff format --check .
 ```
 
 CI (`.github/workflows/ci.yml`): lint + policy tests, then the suite against Nautobot 2.3 and 2.4 with Postgres and
-Redis services. railyard-sync comes from its release tag (`pyproject.toml`); bump it there and in
-`development/Dockerfile` (`RAILYARD_SYNC_REF`) together.
+Redis services. railyard-sync is a PyPI version range in `pyproject.toml` (`railyard-sync>=0.2.1,<0.3`; PyPI refuses
+git dependencies); CI installs it from PyPI, falling back to a release tag while none in the range is published.
+When the app needs a newer railyard-sync, release it, raise the lower bound, and move `development/Dockerfile`'s
+`RAILYARD_SYNC_REF` with it.
+
+Releasing: bump `version` in `pyproject.toml` and `__version__` in `nautobot_railyard/__init__.py`, merge, then push
+a tag `v<version>`. `.github/workflows/release.yml` checks the tag matches both, builds, runs `twine check`, and
+publishes to PyPI by Trusted Publishing (environment `pypi`); a manual run publishes to TestPyPI.

@@ -8,6 +8,13 @@ on:
 permissions:
   contents: read
 
+# railyard-sync is installed before the app: from PyPI (the app's version range), or, while no release in that
+# range is on PyPI yet, from this release tag. Once railyard-sync is published the fallback is never taken and can
+# be removed.
+env:
+  RAILYARD_SYNC: "railyard-sync>=0.2.1,<0.3"
+  RAILYARD_SYNC_FALLBACK: "railyard-sync @ git+https://github.com/railyard-sh/railyard-sync@v0.2.1"
+
 jobs:
   lint:
     name: lint and policy tests (no Nautobot)
@@ -61,9 +68,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Nautobot and the app (with railyard-sync from its release tag)
+      - name: Install Nautobot, railyard-sync and the app
         run: |
           pip install "nautobot==${{ matrix.nautobot }}"
+          pip install "$RAILYARD_SYNC" || pip install "$RAILYARD_SYNC_FALLBACK"
           pip install -e .
           pip list | grep -Ei "^(nautobot|railyard-sync|diffsync) "
       - name: Test
